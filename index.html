@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Happy Birthday</title>
+
+    <style>
+      body {
+        margin: 0;
+        background: #ffd6eb;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+      }
+
+      .confetti {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        top: -10px;
+        animation: fall linear infinite;
+        opacity: 0.8;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+        }
+      }
+
+      .cake-container {
+        position: relative;
+        width: 200px;
+        height: 300px;
+      }
+
+      .layer {
+        position: absolute;
+        height: 60px;
+        border-radius: 12px;
+        opacity: 0;
+      }
+
+      .layer1 {
+        width: 200px;
+        background: #ff69b4;
+      }
+
+      .layer2 {
+        width: 170px;
+        left: 15px;
+        background: #ff85c1;
+      }
+
+      .layer3 {
+        width: 140px;
+        left: 30px;
+        background: #ffa3d1;
+      }
+      .candle {
+        position: absolute;
+        width: 10px;
+        height: 40px;
+        background: white;
+        left: 95px;
+        top: -60px;
+        opacity: 0;
+      }
+
+      .flame {
+        width: 15px;
+        height: 20px;
+        background: orange;
+        border-radius: 50%;
+        position: absolute;
+        top: -20px;
+        left: -2px;
+        animation: flicker 0.3s infinite alternate;
+      }
+      @keyframes flicker {
+        from {
+          transform: scale(1);
+          opacity: 1;
+        }
+        to {
+          transform: scale(1.2);
+          opacity: 0.7;
+        }
+      }
+
+      .text {
+        margin-top: 30px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #c2185b;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+      }
+
+      button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+        background: #ff69b4;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #ff1493;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="cake-container">
+      <div class="layer layer1" id="layer1"></div>
+      <div class="layer layer2" id="layer2"></div>
+      <div class="layer layer3" id="layer3"></div>
+      <div class="candle" id="candle">
+        <div class="flame"></div>
+      </div>
+    </div>
+
+    <div class="text" id="text">Happy Birthday Maninha! 🎉</div>
+    <button id="musicBtn">Tocar Musica</button>
+
+    <audio id="music" loop>
+      <source src="confete.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = [
+          "#ff69b4",
+          "#ff1493",
+          "#ffc0cb",
+          "#ffffff",
+          "#ff85c1",
+        ][Math.floor(Math.random() * 5)];
+
+        confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+
+        document.body.appendChild(confetti);
+      }
+
+      function dropLayer(element, finalTop, delay) {
+        setTimeout(() => {
+          element.style.opacity = 1;
+          element.style.transition = "top 1s ease-out";
+          element.style.top = "-200px";
+
+          setTimeout(() => {
+            element.style.top = finalTop + "px";
+          }, 100);
+        }, delay);
+      }
+
+      dropLayer(document.getElementById("layer1"), 200, 0);
+      dropLayer(document.getElementById("layer2"), 140, 1000);
+      dropLayer(document.getElementById("layer3"), 80, 2000);
+
+      setTimeout(() => {
+        const candle = document.getElementById("candle");
+        candle.style.opacity = 1;
+        candle.style.transition = "top 1s ease-out";
+        candle.style.top = "40px";
+      }, 3200);
+
+      setTimeout(() => {
+        document.getElementById("text").style.opacity = 1;
+      }, 4500);
+
+      const music = document.getElementById("music");
+      const button = document.getElementById("musicBtn");
+
+      button.addEventListener("click", () => {
+        if (music.paused) {
+          music.play();
+          button.textContent = "Parar Música";
+        } else {
+          music.pause();
+          button.textContent = "Tocar Música";
+        }
+      });
+    </script>
+  </body>
+</html>
